@@ -28,3 +28,42 @@ JSON over HTTP. Everything except login and sign-up needs `Authorization: Bearer
 | `GET /api/audit` | admin | Latest actions, newest first. |
 
 Every request switches the shared `SessionContext` to the role of the token before calling a service, and expires old holds first.
+
+## Quick test with curl
+
+Start the web server first with `bash scripts/run-web.sh`. The examples below assume it is listening on `http://localhost:8080` and that you have a customer account.
+
+Log in and capture the bearer token (requires `jq`):
+
+```bash
+BASE_URL="http://localhost:8080"
+read -r -p "Username: " TIX_USERNAME
+read -r -s -p "Password: " TIX_PASSWORD
+printf '\\n'
+LOGIN_RESPONSE=$(curl -fsS -X POST "$BASE_URL/api/login" \
+  -H "Content-Type: application/json" \
+  -d "$(jq -n --arg username "$TIX_USERNAME" --arg password "$TIX_PASSWORD" \
+    '{username: $username, password: $password}')")
+TOKEN=$(printf '%s' "$LOGIN_RESPONSE" | jq -r '.token')
+unset TIX_PASSWORD
+```
+
+List events:
+
+```bash
+curl -fsS "$BASE_URL/api/events" \
+  -H "Authorization: Bearer $TOKEN" | jq
+```
+
+Create a booking by replacing the example event and seat identifiers with values from an event's seat map:
+
+```bash
+curl -fsS -X POST "$BASE_URL/api/bookings" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"eventId":"EVENT_ID","seatIds":["SEAT_ID"]}' | jq
+```
+
+The booking request places a temporary hold on the selected seat(s). Continue with the booking ID returned by the response to apply a promo code or pay, using the endpoints in the table above. Use only the project's test payment tokens; this is a practice application, not a real payment service.
+
+For a Codespaces environment, use the forwarded port's URL as `BASE_URL` instead of `http://localhost:8080`. Do not paste passwords, bearer tokens, or the contents of `.env` into issues, pull requests, or committed files.
