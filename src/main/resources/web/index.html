@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Ticketing</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login-screen" class="login" hidden>
+    <div class="login-art">
+      <div class="login-art-text">
+        <div class="logo big"><svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg></div>
+        <h1>Event<br>Ticketing</h1>
+        <ul>
+          <li><b>Pick your own seat</b><span>See the seat map and choose</span></li>
+          <li><b>Seats are held for you</b><span>Ten minutes to finish paying</span></li>
+          <li><b>E-tickets with a code</b><span>Checked once at the gate</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="login-card">
+      <div class="tabs" role="tablist">
+        <button type="button" id="tab-signin" class="tab active" data-action="show-signin" role="tab">Sign in</button>
+        <button type="button" id="tab-signup" class="tab" data-action="show-signup" role="tab">Create account</button>
+      </div>
+      <form id="login-form" class="auth-form" autocomplete="off">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in with the username and password you created.</p>
+        <label>Username<input name="username" id="login-user" required autofocus></label>
+        <label>Password<input name="password" type="password" required></label>
+        <div id="login-error" class="form-error" role="alert"></div>
+        <button class="primary wide" id="login-btn">Sign in</button>
+        <p class="hint">New here? Choose <b>Create account</b>.</p>
+      </form>
+      <form id="signup-form" class="auth-form" autocomplete="off" hidden>
+        <h2>Create your account</h2>
+        <p class="muted">Pick a username and a password of at least 8 characters.</p>
+        <label>Username<input name="username" id="signup-user" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}" title="3-32 letters, digits, dots, dashes or underscores"></label>
+        <label>Password<input name="password" type="password" required minlength="8" maxlength="128"></label>
+        <label>Repeat password<input name="confirm" type="password" required minlength="8" maxlength="128"></label>
+        <label>I am a
+          <select name="role" id="signup-role">
+            <option value="CUSTOMER">Customer</option>
+            <option value="STAFF">Gate staff</option>
+            <option value="ADMIN">Organiser (administrator)</option>
+          </select></label>
+        <p class="hint" id="signup-hint">Customer accounts are ready immediately.</p>
+        <div id="signup-error" class="form-error" role="alert"></div>
+        <div id="signup-ok" class="form-ok" role="status"></div>
+        <button class="primary wide" id="signup-btn">Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg></span><div><b>Event Ticketing</b><small>Seats, bookings, e-tickets</small></div></div>
+      <nav id="nav">
+        <button data-view="dashboard"><i data-icon="grid"></i>Dashboard</button>
+        <button data-view="events"><i data-icon="cal"></i>Events</button>
+        <button data-view="bookings" id="nav-bookings"><i data-icon="cart"></i>My bookings</button>
+        <button data-view="tickets" id="nav-tickets"><i data-icon="ticket"></i>My tickets</button>
+        <button data-view="gate" id="nav-gate" hidden><i data-icon="door"></i>Gate check-in</button>
+        <button data-view="promos" id="nav-promos" hidden><i data-icon="tag"></i>Promo codes</button>
+        <button data-view="accounts" id="nav-accounts" hidden><i data-icon="key"></i>Accounts <span id="pending-count" class="badge warn" hidden></span></button>
+        <button data-view="audit" id="nav-audit" hidden><i data-icon="bell"></i>Activity log</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="who"><span class="avatar" id="who-avatar">?</span>
+          <div><b id="who-name">-</b><span id="who-role" class="role-pill">-</span></div></div>
+        <button id="change-password" class="ghost" data-action="change-password">Change password</button>
+        <button id="logout" class="ghost">Sign out</button>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar"><div class="topbar-text"><span class="eyebrow" id="today"></span><h1 id="page-title">Dashboard</h1><p class="muted" id="page-sub"></p></div></header>
+      <main id="view">Loading...</main>
+    </div>
+  </div>
+
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

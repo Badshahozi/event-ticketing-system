@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Website + API (files) - press F5",
+      "request": "launch",
+      "mainClass": "com.eventtix.App",
+      "args": "--web --port=8080 --storage=file --data=data",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "Website + API (in memory)",
+      "request": "launch",
+      "mainClass": "com.eventtix.App",
+      "args": "--web --port=8080 --storage=memory",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "java",
+      "name": "Console menu (in memory)",
+      "request": "launch",
+      "mainClass": "com.eventtix.App",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
