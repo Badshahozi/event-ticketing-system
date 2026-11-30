@@ -114,7 +114,7 @@ scripts/                                                    run-web.sh, setup_en
 
 ## Documentation
 
-[Pattern register](docs/PATTERN_REGISTER.md) · [ADRs](docs/adr) · [User stories](docs/USER_STORIES.md) · [UML](docs/UML.md) · [REST API](docs/API.md) · [Security](docs/SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Requirements checklist](docs/REQUIREMENTS_CHECKLIST.md) · [Defence preparation](docs/DEFENCE_PREP.md) · [GitHub setup and issue list](docs/GITHUB_SETUP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Codespaces run guide](docs/CODESPACES.md) · [Pattern register](docs/PATTERN_REGISTER.md) · [ADRs](docs/adr) · [User stories](docs/USER_STORIES.md) · [UML](docs/UML.md) · [REST API](docs/API.md) · [Security](docs/SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Requirements checklist](docs/REQUIREMENTS_CHECKLIST.md) · [Defence preparation](docs/DEFENCE_PREP.md) · [GitHub setup and issue list](docs/GITHUB_SETUP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## Libraries
 
